@@ -18,21 +18,30 @@ Pythonのテストをしています。
 EOF
 
 # kadai1を実行
-out=$(echo "test.txt" | ./kadai1)
+out=$(./kadai1 test.txt)
 
 # ファイル読み込みの確認
 echo "$out" | grep -q "ファイルを正常に読み込みました。" || ng "$LINENO"
 
 # 各機能の出力確認
-echo "$out" | grep -q "空白を除いた文字数：" || ng "$LINENO"
-echo "$out" | grep -q "行数：" || ng "$LINENO"
-echo "$out" | grep -q "段落数：" || ng "$LINENO"
-echo "$out" | grep -q "文数：" || ng "$LINENO"
+echo "$out" | grep -q "空白を除いた文字数： 36" || ng "$LINENO"
+echo "$out" | grep -q "行数： 4" || ng "$LINENO"
+echo "$out" | grep -q "段落数： 2" || ng "$LINENO"
+echo "$out" | grep -q "文数： 3" || ng "$LINENO"
+
+# 存在しないファイルのエラーの確認
+ ./kadai1 missing.txt > error.txt 2>&1
+ [ $? -eq 1 ] || ng "$LINENO"
+ grep -q "指定されたファイルが見つかりません。" error.txt || ng "$LINENO"
+
+# 引数不足のエラーの確認
+ ./kadai1 > error.txt 2>&1
+ [$? -eq 1 ] || ng "$LINENO"
 
 # 結果表示
 [ "${res}" = 0 ] && echo OK
 
 # テストファイル削除
-rm -f test.txt
+rm -f test.txt error.txt
 
 exit $res
