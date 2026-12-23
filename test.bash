@@ -17,8 +17,8 @@ cat << 'EOF' > test.txt
 Pythonのテストをしています。
 EOF
 
-# kadai1を実行
-out=$(./kadai1 test.txt)
+# text_analyzerを実行
+out=$(./text_analyzer test.txt)
 
 # ファイル読み込みの確認
 echo "$out" | grep -q "ファイルを正常に読み込みました。" || ng "$LINENO"
@@ -30,12 +30,12 @@ echo "$out" | grep -q "段落数： 2" || ng "$LINENO"
 echo "$out" | grep -q "文数： 3" || ng "$LINENO"
 
 # 存在しないファイルのエラーの確認
- ./kadai1 missing.txt > error.txt 2>&1
+ ./text_analyzer missing.txt > error.txt 2>&1
  [ $? -eq 1 ] || ng "$LINENO"
  grep -q "指定されたファイルが見つかりません。" error.txt || ng "$LINENO"
 
 # 引数不足のエラーの確認
- ./kadai1 > error.txt 2>&1
+ ./text_analyzer > error.txt 2>&1
  [ $? -eq 1 ] || ng "$LINENO"
 
 # 結果表示

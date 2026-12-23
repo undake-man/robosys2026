@@ -5,6 +5,7 @@
 #レポートや課題の文章の文字数（空白を除く）や行数、段落数などを確認するコマンド
 import re
 import sys
+
 # ファイルの読み込み
 def read_file(filename):
     try:
@@ -17,31 +18,36 @@ def read_file(filename):
         print("\nファイルを正常に読み込みました。")
         return text
     except FileNotFoundError:
-        print("エラー：指定されたファイルが見つかりません。",file=sys.stderr)
+        print("エラー：指定されたファイルが見つかりません。", file=sys.stderr)
     except PermissionError:
-        print("エラー：ファイルを読み込む権限がありません。",file=sys.stderr)
+        print("エラー：ファイルを読み込む権限がありません。", file=sys.stderr)
     except UnicodeDecodeError:
-        print("エラー：ファイルの文字コードを読み取れません。",file=sys.stderr)
+        print("エラー：ファイルの文字コードを読み取れません。", file=sys.stderr)
     except OSError as e:
-        print(f"エラー：ファイルの読み込みに失敗しました。{e}",file=sys.stderr)
+        print(f"エラー：ファイルの読み込みに失敗しました。{e}", file=sys.stderr)
     return None
+
 # 文字数カウント（空白を除く）
 def count_characters(text):
     return len(re.sub(r"\s", "", text))
+
 # 行数カウント
 def count_lines(text):
     return len(text.splitlines())
+
 # 段落数カウント
 def count_paragraphs(text):
     paragraphs = re.split(r"\n\s*\n", text.strip())
     return len([p for p in paragraphs if p.strip()])
+
 # 文数カウント
 def count_sentences(text):
     sentences = re.findall(r"[^。！？.!?]+[。！？.!?]", text)
     return len(sentences)
+
 # メイン処理
 def main():
-    if len(sys.argv) !=2:
+    if len(sys.argv) != 2:
        print("使い方: ./kadai1 <ファイル名>", file=sys.stderr)
        return 1
     text = read_file(sys.argv[1])
