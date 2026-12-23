@@ -36,7 +36,7 @@ echo "$out" | grep -q "文数： 3" || ng "$LINENO"
 
 # 引数不足のエラーの確認
  ./kadai1 > error.txt 2>&1
- [$? -eq 1 ] || ng "$LINENO"
+ [ $? -eq 1 ] || ng "$LINENO"
 
 # 結果表示
 [ "${res}" = 0 ] && echo OK
