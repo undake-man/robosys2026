@@ -17,6 +17,7 @@ $ cd robosys2026
 ```
 
 プログラムを実行します。実行時に解析したいファイル名を指定してください。
+
 ```bash
 $ ./text_analyzer test.txt 
 ```

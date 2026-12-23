@@ -48,7 +48,7 @@ def count_sentences(text):
 # メイン処理
 def main():
     if len(sys.argv) != 2:
-       print("使い方: ./kadai1 <ファイル名>", file=sys.stderr)
+       print("使い方: ./text_analyzer <ファイル名>", file=sys.stderr)
        return 1
     text = read_file(sys.argv[1])
     if text is None:
