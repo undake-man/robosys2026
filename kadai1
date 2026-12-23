@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 
 # SPDX-FileCopyrightText: 2026 Koki Goto
-#SPDX-License-Identifier:BSD-3-Clause
+# SPDX-License-Identifier:BSD-3-Clause
 #レポートや課題の文章の文字数（空白を除く）や行数、段落数などを確認するコマンド
 import re
+import sys
 # ファイルの読み込み
-def read_file():
-    filename = input("読み込むファイル名を入力してください：")
+def read_file(filename):
     try:
         try:
             with open(filename, "r", encoding="utf-8") as file:
@@ -17,13 +17,13 @@ def read_file():
         print("\nファイルを正常に読み込みました。")
         return text
     except FileNotFoundError:
-        print("エラー：指定されたファイルが見つかりません。")
+        print("エラー：指定されたファイルが見つかりません。",file=sys.stderr)
     except PermissionError:
-        print("エラー：ファイルを読み込む権限がありません。")
+        print("エラー：ファイルを読み込む権限がありません。",file=sys.stderr)
     except UnicodeDecodeError:
-        print("エラー：ファイルの文字コードを読み取れません。")
+        print("エラー：ファイルの文字コードを読み取れません。",file=sys.stderr)
     except OSError as e:
-        print(f"エラー：ファイルの読み込みに失敗しました。{e}")
+        print(f"エラー：ファイルの読み込みに失敗しました。{e}",file=sys.stderr)
     return None
 # 文字数カウント（空白を除く）
 def count_characters(text):
@@ -41,13 +41,17 @@ def count_sentences(text):
     return len(sentences)
 # メイン処理
 def main():
-    text = read_file()
+    if len(sys.argv) !=2:
+       print("使い方: ./kadai1 <ファイル名>", file=sys.stderr)
+       return 1
+    text = read_file(sys.argv[1])
     if text is None:
-        return
+        return 1
     print("\n===== 文章解析結果 =====")
     print("空白を除いた文字数：", count_characters(text))
     print("行数：", count_lines(text))
     print("段落数：", count_paragraphs(text))
     print("文数：", count_sentences(text))
+    return 0
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
