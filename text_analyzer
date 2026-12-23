@@ -2,7 +2,7 @@
 
 # SPDX-FileCopyrightText: 2026 Koki Goto
 # SPDX-License-Identifier: BSD-3-Clause
-#レポートや課題の文章の文字数（空白を除く）や行数、段落数などを確認するコマンド
+# レポートや課題の文章の文字数（空白を除く）や行数、段落数などを確認するコマンド
 import re
 import sys
 
@@ -48,8 +48,8 @@ def count_sentences(text):
 # メイン処理
 def main():
     if len(sys.argv) != 2:
-       print("使い方: ./text_analyzer <ファイル名>", file=sys.stderr)
-       return 1
+        print("使い方: ./text_analyzer <ファイル名>", file=sys.stderr)
+        return 1
     text = read_file(sys.argv[1])
     if text is None:
         return 1
