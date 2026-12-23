@@ -42,7 +42,11 @@ grep -q "指定されたファイルが見つかりません。" error.txt || ng
 grep -q "使い方:" error.txt || ng "$LINENO"
 
 # 結果表示
-[ "${res}" = 0 ] && echo OK
+if [ "${res}" = 0 ]; then
+     echo OK
+else
+     echo NG
+fi
 
 # テストファイル削除
 rm -f test.txt error.txt output.txt
